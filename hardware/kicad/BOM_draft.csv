@@ -1,0 +1,48 @@
+Reference,Part,Quantity,Footprint,Side,Status / note
+J1,Raspberry Pi Zero 2 W,1,Handheld:Pi_Zero_2W_40_DRAFT,B,Actual 40-pin numbering; USB data via separate OTG harness.
+J2,ESP32 DevKit 38-pin,1,Handheld:ESP32_38_25.4_DRAFT,B,"Pins 1-19 from 3V3 to 5V, 20-38 from GND to CLK. Flash and boot-strapping pins not used."
+J3,2.4in ILI9341 TFT v1.1,1,Handheld:TFT_ILI9341_14_DRAFT,F,Separate onboard SD pads not connected. Touch pins reserved / NC.
+J4,KY-023 joystick L,1,Handheld:Joystick_KY023_5_DRAFT,F,"3.3V joystick input, click via expander; verify mechanical socket."
+J5,KY-023 joystick R,1,Handheld:Joystick_KY023_5_DRAFT,F,"3.3V joystick input, click via expander; verify mechanical socket."
+J6,SPI microSD module,1,Handheld:SD_SPI_6_DRAFT,B,5V module with onboard regulator; 3.3V SPI logic.
+J7,SmartElex MAX98357A,1,Handheld:SmartElex_MAX98357A_7_DRAFT,B,"Speaker connects ONLY to the amplifier module screw terminals, not carrier ground; use 4–8 ohm suitably rated speaker. GAIN and SD default settings."
+U1,MCP23017T-E/SO,1,Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm,B,I2C address 0x20; enable internal pull-ups for active-low buttons; poll I2C.
+U2,TXU0202DCUR,1,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,B,Dual supply UART interface with partial-power-down Ioff and supply isolation; both 3.3V domains.
+SW1,UP,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW2,DOWN,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW3,LEFT,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW4,RIGHT,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW5,A,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW6,B,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW7,X,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW8,Y,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW9,START,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW10,SELECT,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW11,MENU,1,Button_Switch_THT:SW_PUSH_6mm,F,Four-leg paired footprint. Switch leg pitch/retention must be verified; install only after mechanical review.
+SW12,POWER,1,Button_Switch_THT:SW_PUSH_6mm,F,Momentary active-low wake button; power sequencing firmware and external supply are pending.
+J8,Protected 5V standby input,1,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",B,Regulated 5V output from finished protected power manager. Verify connector current rating.
+J9,Protected switched 5V input,1,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",B,Regulated switched 5V output from external protected power manager. Design current >= Pi recommended supply plus loads.
+J10,Power manager enable interface,1,Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical,B,Abstract 3.3V logic enable; compatible protected module interface required before final schematic.
+JP1,ESP supply disconnect,1,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,B,Removable shunt; programming supply isolation depends on actual DevKit circuit. Remove shunt before USB programming if module has separate power.
+J11,Battery telemetry I2C,1,Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical,B,External protected pack/power manager telemetry interface; fuel gauge exact module TBD. No battery cell connection.
+J12,5V fan 2-wire,1,Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical,B,"Two-wire switched fan; on/off control, actual fan current and polarity to verify."
+J13,ESP GPIO expansion,1,Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical,B,3.3V logic only. GPIO36/39 input-only.
+J14,Pi OTG cable input,1,Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical,B,"Short internal OTG cable/harness from Pi USB data connector; host-mode ID is in OTG cable, not GPIO. Header is provisional pending selected cable."
+J15,USB-A host receptacle,1,Connector_USB:USB_A_Connfly_DS1095,B,Exact connector and USB impedance/routing pending. Shield bonded to board GND in draft.
+R1,4.7k,1,Resistor_SMD:R_0805_2012Metric,B,Pull-up; avoid duplicating excessive module pull-ups.
+R2,4.7k,1,Resistor_SMD:R_0805_2012Metric,B,
+R3,10k,1,Resistor_SMD:R_0805_2012Metric,B,
+R4,10k,1,Resistor_SMD:R_0805_2012Metric,B,Power key pull-up for deep-sleep wake; firmware active low.
+R5,100k,1,Resistor_SMD:R_0805_2012Metric,B,Pi enable default low.
+R6,100R,1,Resistor_SMD:R_0805_2012Metric,B,
+R7,100k,1,Resistor_SMD:R_0805_2012Metric,B,
+R8,100R,1,Resistor_SMD:R_0805_2012Metric,B,
+R9,100k,1,Resistor_SMD:R_0805_2012Metric,B,Default off; Pi GPIO active low.
+C1,100nF,1,Capacitor_SMD:C_0805_2012Metric,B,Near U1.
+C2,100nF,1,Capacitor_SMD:C_0805_2012Metric,B,Near U2 VCCA.
+C3,100nF,1,Capacitor_SMD:C_0805_2012Metric,B,Near U2 VCCB.
+C4,10uF 10V,1,Capacitor_SMD:C_0805_2012Metric,B,
+C5,100nF,1,Capacitor_SMD:C_0805_2012Metric,B,
+Q1,AO3400A N-MOS,1,Package_TO_SOT_SMD:SOT-23,B,Low-side fan switch. Verify fan stall current and transient suppression before release.
+D1,SS14,1,Diode_SMD:D_SMA,B,Cathode to 5V; transient clamp for switched fan.
+Q2,AO3401A P-MOS,1,Package_TO_SOT_SMD:SOT-23,B,High-side 3.3V driver; GPIO23 active low; verify actual TFT backlight pin current and Pi 3.3V supply load.
