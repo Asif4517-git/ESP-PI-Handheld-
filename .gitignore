@@ -1,0 +1,9 @@
+# build artifacts (tests compile here)
+build/
+# local telemetry / sockets
+*.sock
+telemetry.json
+# PlatformIO
+firmware/esp32/.pio/
+__pycache__/
+*.pyc

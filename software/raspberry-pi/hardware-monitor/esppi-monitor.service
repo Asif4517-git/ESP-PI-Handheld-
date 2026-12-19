@@ -1,0 +1,13 @@
+[Unit]
+Description=ASIF Handheld hardware monitor (telemetry.json)
+After=esppi-hub.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/asif/esppi/hardware-monitor/esppi_monitor.py
+Restart=always
+RestartSec=5
+User=pi
+
+[Install]
+WantedBy=multi-user.target

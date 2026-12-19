@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software · ASIF | HANDHELD V1</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="sitebar"><div class="wrap">
+  <span class="brand">ASIF · HANDHELD V1</span>
+  <nav>
+    <a href="index.html">overview</a>
+    <a href="hardware.html">hardware</a>
+    <a href="pin-guide.html">pin guide</a>
+    <a href="software.html" class="active">software</a>
+    <a href="roadmap.html">roadmap</a>
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-" target="_blank" rel="noopener">github ↗</a>
+  </nav>
+</div></div>
+
+<section><div class="wrap">
+  <header class="hero" style="padding-bottom:10px">
+    <div class="tag">firmware · protocol · linux services</div>
+    <h1>Software</h1>
+    <p class="lede">Modular ESP32 firmware, a CRC-framed UART protocol with reference implementations in two languages,
+    and Linux services where <b>one daemon owns the serial port</b>.</p>
+    <div class="badges">
+      <span class="badge ok">protocol: 95 checks PASS</span>
+      <span class="badge ok">firmware logic: 33 checks PASS</span>
+      <span class="badge ok">hub: 14 checks PASS</span>
+      <span class="badge warn">not yet run on hardware</span>
+    </div>
+  </header>
+
+  <h2><span class="no">01</span>UART protocol (protocol/)</h2>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Framing</td><td><code>A5 5A · ver · type · seq · len · payload(≤64) · crc16</code></td></tr>
+    <tr><td>CRC</td><td>CRC-16/CCITT-FALSE over header+payload, little-endian</td></tr>
+    <tr><td>Messages</td><td>INPUT_REPORT @50 Hz · HEARTBEAT/BATTERY/STATUS @1 Hz · PING/PONG · FW_VERSION · SHUTDOWN_REQ/ACK · SET_FAN · ERROR</td></tr>
+    <tr><td>Link-dead</td><td>no valid frame for 3 s → gamepad neutralized, UI banner</td></tr>
+    <tr><td>Implementations</td><td><code>protocol/frames.py</code> (Pi) ↔ <code>protocol/frames.c</code> (ESP32) — byte-exact cross-tested</td></tr>
+  </table>
+
+  <h2 style="margin-top:34px"><span class="no">02</span>ESP32 firmware (firmware/esp32/)</h2>
+  <div class="grid">
+    <div class="card"><h3 class="k">input/</h3><p>MCP23017 register driver @0x20 · 13-button manager with 20 ms debounce (host-tested) · joystick calibration + dead zones (host-tested)</p></div>
+    <div class="card"><h3 class="k">power/</h3><p>Phone-like state machine: long-press → SHUTDOWN_REQ → ACK+silence → rail cut → deep sleep (host-tested) · battery driver honestly reports n/a until H1</p></div>
+    <div class="card"><h3 class="k">com/</h3><p>Serial1 (GPIO17/16) link with bounded TX queue (drop-oldest) on top of the shared C framing library</p></div>
+    <div class="card"><h3 class="k">hw/ + util/</h3><p>Fan on/off + thermal mode · self-test · leveled logging · NVS calibration store · task & link watchdogs</p></div>
+  </div>
+  <p class="sub"><code>config/pins.h</code> is <b>generated</b> from the released <code>pin_assignments.csv</code> — GPIO assignments can never silently drift from the PCB.</p>
+
+  <h2 style="margin-top:34px"><span class="no">03</span>Raspberry Pi services (software/raspberry-pi/)</h2>
+  <table>
+    <tr><th>Service</th><th>Job</th><th>Status</th></tr>
+    <tr><td><code>esppi-hub</code></td><td>Owns <code>/dev/serial0</code>; decodes frames; feeds <b>uinput gamepad</b> "ASIF Handheld Pad"; serves <code>/run/esppi/hub.sock</code> JSON API</td><td>✅ tested</td></tr>
+    <tr><td><code>esppi-power</code></td><td>On SHUTDOWN_REQ → ACK → <code>systemctl poweroff</code> (<code>--dry-run</code> for bench)</td><td>✅ tested logic</td></tr>
+    <tr><td><code>esppi-monitor</code></td><td>Real sysfs + hub data → <code>telemetry.json</code>; missing values stay <code>null</code> (never fabricated)</td><td>✅ smoke tested</td></tr>
+    <tr><td><code>launcher</code></td><td>320×240 SDL2 console UI (Games, ESP32 Tools, Settings, Power…)</td><td>🟡 menu model only (Phase 6)</td></tr>
+    <tr><td><code>config/</code></td><td><code>config.txt</code> candidates for ILI9341 / I2S / UART</td><td>🟡 every line marked VERIFY</td></tr>
+  </table>
+  <div class="callout"><b>Design rule:</b> only <code>esppi-hub</code> ever opens the serial port.
+  Launcher, monitor and power services are socket clients — no port contention, one recovery path.</div>
+
+  <h2 style="margin-top:34px"><span class="no">04</span>OS & gaming plan</h2>
+  <div class="grid">
+    <div class="card"><h3>🐧 OS: Raspberry Pi OS Lite (64-bit)</h3><p>No desktop, ~10–15 s boot class, full systemd. RetroPie kept as fallback if packaged emulation outweighs control.</p></div>
+    <div class="card"><h3>🕹️ Emulators: libretro cores</h3><p>NES·SNES·GB·GBC·GBA·SMS·Mega Drive·PS1 primary; light arcade; N64 experimental only. <b>Performance will be measured, not promised.</b></p></div>
+    <div class="card"><h3>📺 Display path</h3><p>Try kernel <code>ili9341</code> overlay first; fall back to <code>fbcp-ili9341</code> DMA copy if too slow. Backlight is active-LOW on BCM23.</p></div>
+    <div class="card"><h3>🔊 Audio</h3><p>I2S GPIO18/19/21 → MAX98357A. Overlay selection happens on-device — nothing guessed here.</p></div>
+  </div>
+
+  <h2 style="margin-top:34px"><span class="no">05</span>Test evidence</h2>
+  <p class="sub">Every claim above is reproducible from the repo root:</p>
+  <table>
+    <tr><th>Command</th><th>Result (2026-12-19)</th></tr>
+    <tr><td><code>python3 protocol/cross_test.py</code></td><td>95 PASS — Python↔C byte-exact, corrupt/resync cases</td></tr>
+    <tr><td><code>tests/run_host_tests.sh</code></td><td>33 PASS — framing, debounce, calibration, power FSM</td></tr>
+    <tr><td><code>python3 tests/test_hub.py</code></td><td>14 PASS — link, uinput mapping, socket API</td></tr>
+    <tr><td><code>python3 scripts/check_*_parity.py</code></td><td>47/47 refs · 242/242 pin nets · pins.h sync</td></tr>
+  </table>
+  <p class="sub">Full log: <code>tests/results/2026-12-19-phase1-audit.md</code> — including the 8 bugs these tests caught the same day.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="credit">Designed and developed by Asif</div>
+  <div class="links">
+    <a href="hardware.html">← hardware</a>
+    <a href="roadmap.html">roadmap →</a>
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div></footer>
+</body>
+</html>

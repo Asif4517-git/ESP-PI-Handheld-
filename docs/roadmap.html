@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · ASIF | HANDHELD V1</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="sitebar"><div class="wrap">
+  <span class="brand">ASIF · HANDHELD V1</span>
+  <nav>
+    <a href="index.html">overview</a>
+    <a href="hardware.html">hardware</a>
+    <a href="pin-guide.html">pin guide</a>
+    <a href="software.html">software</a>
+    <a href="roadmap.html" class="active">roadmap</a>
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-" target="_blank" rel="noopener">github ↗</a>
+  </nav>
+</div></div>
+
+<section><div class="wrap">
+  <header class="hero" style="padding-bottom:10px">
+    <div class="tag">phases 1–11 · evidence-based completion</div>
+    <h1>Roadmap</h1>
+    <p class="lede">Nothing is checked off without a commit, file, photo or test result behind it.
+    A green DRC never proved a circuit works — only a powered prototype does.</p>
+  </header>
+
+  <h2><span class="no">P0</span>Now — blocks everything</h2>
+  <ul class="check">
+    <li class="done"><span class="pill p0">P0</span>Phase 1 audit: status report, blockers, architecture, checklist</li>
+    <li class="done"><span class="pill p0">P0</span>Repo restructured per spec §16 · docs site · parity/test suites green</li>
+    <li><span class="pill p0">P0</span>Select the protected power system (<code>hardware/power/REQUIREMENTS.md</code> → candidate chosen + reviewed)</li>
+    <li><span class="pill p0">P0</span>Measure every physical module → <code>hardware/verification/MEASUREMENTS.md</code></li>
+    <li><span class="pill p0">P0</span>Verify button switch footprints against real parts</li>
+    <li><span class="pill p0">P0</span>Manual schematic review vs datasheets (all-symbol ERC is blind)</li>
+  </ul>
+
+  <h2 style="margin-top:30px"><span class="no">P1</span>Next — first power-on prerequisites</h2>
+  <ul class="check">
+    <li><span class="pill p1">P1</span>TFT 5 V tolerance + backlight current characterization</li>
+    <li><span class="pill p1">P1</span>Mounting holes + antenna keep-outs in KiCad (ask before layout edits)</li>
+    <li><span class="pill p1">P1</span>USB ESD decision, VBUS budget, harness strain relief</li>
+    <li><span class="pill p1">P1</span>BOM completion (sockets, ESD, test points, hardware)</li>
+    <li><span class="pill p1">P1</span>Compile ESP32 firmware with real toolchain (<code>pio run</code>)</li>
+    <li><span class="pill p1">P1</span>Pi image: display → audio → UART-console-off → hub service</li>
+    <li><span class="pill p1">P1</span>USB host verify with real peripherals</li>
+  </ul>
+
+  <h2 style="margin-top:30px"><span class="no">P2</span>Playable prototype</h2>
+  <ul class="check">
+    <li><span class="pill p2">P2</span>Power state machine on real rails (wake / graceful shutdown / low-batt)</li>
+    <li><span class="pill p2">P2</span>Battery telemetry once gauge selected (address ≠ 0x20)</li>
+    <li><span class="pill p2">P2</span>SDL2 launcher: menu, status bar, game library, ESP32 Tools</li>
+    <li><span class="pill p2">P2</span>Emulator cores installed + <b>measured</b> FPS per system</li>
+    <li><span class="pill p2">P2</span>Bluetooth issue investigated with real diagnostics (spec §14)</li>
+    <li><span class="pill p2">P2</span>ERC/DRC re-run in KiCad 10 + third-party Gerber review</li>
+  </ul>
+
+  <h2 style="margin-top:30px"><span class="no">P3</span>Productize</h2>
+  <ul class="check">
+    <li><span class="pill p3">P3</span>Prototype manufactured &amp; subsystem-tested (no "works" claims before this)</li>
+    <li><span class="pill p3">P3</span>Enclosure CAD around the measured, fitted board</li>
+    <li><span class="pill p3">P3</span>Runtime characterization vs 4–5 h target</li>
+    <li><span class="pill p3">P3</span>GitHub release: hardware + firmware + software + real photos</li>
+  </ul>
+
+  <div class="callout" style="margin-top:28px"><b>Blockers that gate the critical path:</b>
+  H1 power system · H2 unmeasured DRAFT footprints · H3 no mounting holes · H4 display voltage/backlight · H5 antenna keep-outs.
+  Full list with severity: <code>docs/PROJECT_STATUS_REPORT.md</code> §8. Detailed phase-by-phase items: <code>docs/DEVELOPMENT_CHECKLIST.md</code>.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="credit">Designed and developed by Asif</div>
+  <div class="links">
+    <a href="software.html">← software</a>
+    <a href="index.html">overview →</a>
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div></footer>
+</body>
+</html>
