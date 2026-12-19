@@ -1,36 +1,73 @@
 # ESP-PI-Handheld-
 
-**ASIF | HANDHELD V1** — a custom dual-processor handheld console combining a Raspberry Pi Zero 2 W (Linux, emulation, UI) with an ESP32 38-pin DevKit (buttons, joysticks, battery telemetry, power management, expansion).
+**ASIF | HANDHELD V1** — a custom dual-processor handheld console combining a Raspberry Pi Zero 2 W
+(Linux, emulation, UI, audio, USB) with an ESP32 38-pin DevKit (buttons, joysticks, battery telemetry,
+power management, fan, expansion) on one removable-module carrier PCB.
 
 > **Current revision: Rev C — routed engineering preview. Do not fabricate or power.**
-> The KiCad project lives in [`Handheld_V1_RevC.zip`](Handheld_V1_RevC.zip). Power system, mechanical fit, and firmware are still in progress — see the status report before using anything.
+> The KiCad project is in [`hardware/kicad/`](hardware/kicad/) (also archived as
+> [`releases/Handheld_V1_RevC.zip`](releases/Handheld_V1_RevC.zip)).
+> Power system, mechanical fit and on-hardware firmware are still in progress.
 
-## Project status (Phase 1 audit — 2026-12-19)
+**Designed and developed by Asif** · [portfolio](https://asif4517-git.github.io/) ·
+**Docs site:** [asif4517-git.github.io/ESP-PI-Handheld-/](https://asif4517-git.github.io/ESP-PI-Handheld-/) (enable GitHub Pages from `/docs` on `main`)
+
+## Status at a glance (2026-12-19)
 
 | | |
 |---|---|
-| 📋 [Project status report](docs/PROJECT_STATUS_REPORT.md) | Full audit of Rev C: what exists, what's verified, what's missing |
-| 🏗️ [Software architecture](docs/SOFTWARE_ARCHITECTURE.md) | Proposed firmware / protocol / Pi services design |
-| ✅ [Development checklist](docs/DEVELOPMENT_CHECKLIST.md) | Prioritized roadmap, Phase 1 → Phase 11 |
+| ✅ Verified | BOM=schematic=PCB 47/47 · pin nets 242/242 · Rev B↔C pin map unchanged · protocol 95 checks · firmware logic 33 checks · hub 14 checks — see [`tests/results/`](tests/results/) |
+| 🔴 Blockers | H1 power system not selected · H2 all module footprints DRAFT/unmeasured · H3 no mounting holes · H4 display voltage/backlight · H5 no antenna keep-outs |
+| ⏳ Next | measure real modules → select power system → `pio run` → Pi image bring-up |
 
-**Top blockers:** external protected power system not selected · all plug-in footprints are DRAFT (unmeasured) · no mounting holes · firmware not started.
+Full audit: [`docs/PROJECT_STATUS_REPORT.md`](docs/PROJECT_STATUS_REPORT.md) ·
+Checklist: [`docs/DEVELOPMENT_CHECKLIST.md`](docs/DEVELOPMENT_CHECKLIST.md) ·
+Architecture: [`docs/SOFTWARE_ARCHITECTURE.md`](docs/SOFTWARE_ARCHITECTURE.md)
 
-## Repository layout (target)
+## Repository layout
 
 ```
 ESP-PI-Handheld-/
-├── hardware/      # KiCad project, schematics, BOM, verification reports
-├── firmware/      # ESP32 (PlatformIO)
-├── software/      # Raspberry Pi services + launcher
-├── protocol/      # ESP32 ↔ Pi UART protocol spec
-├── docs/          # Status, pin guide, roadmap, GitHub Pages site
-├── tests/         # Unit tests + hardware-in-loop scripts
-└── releases/      # Tagged artifacts
+├── hardware/
+│   ├── kicad/           # complete Rev C KiCad 10 project (open Handheld_V1.kicad_pro)
+│   ├── bom/             # BOM gap analysis
+│   ├── verification/    # measurement worksheet + pre-fab review checklist
+│   ├── power/           # external power-system requirements (blocker H1)
+│   ├── schematics/      # pointers to PDF + routed SVG views
+│   ├── gerbers/         # intentionally empty until sign-off
+│   └── assembly/        # Phase 8 placeholder
+├── firmware/esp32/      # PlatformIO project (modular: input/com/power/hw/util)
+├── software/raspberry-pi/
+│   ├── hub/             # esppi-hub — the only UART owner; uinput gamepad; socket API
+│   ├── power-service/   # SHUTDOWN_REQ → ACK → graceful halt
+│   ├── hardware-monitor/# real telemetry → telemetry.json (never fabricated values)
+│   ├── launcher/        # 320×240 console UI (menu model now, SDL2 loop = Phase 6)
+│   └── config/          # config.txt candidates — every line marked VERIFY
+├── protocol/            # SPEC.md + frames.py + frames.c (cross-tested)
+├── tests/               # host tests, hub tests, results log
+├── scripts/             # parity checks + pins.h generator
+├── docs/                # status report, architecture, checklist + GitHub Pages site
+├── enclosure/           # Phase 10 placeholder
+├── assets/, releases/
+└── README.md
 ```
 
-## Documentation in the hardware release
+## Run the tests (no hardware needed)
 
-The Rev C ZIP contains `Pin_Guide.html` (offline pin reference), `pin_assignments.csv`, `BOM_draft.csv`, `erc.txt` / `drc.txt`, schematic PDF, and routed SVG views.
+```bash
+python3 protocol/cross_test.py        # Python ↔ C protocol: 95 checks
+bash tests/run_host_tests.sh          # firmware logic: 33 checks
+python3 tests/test_hub.py             # Pi hub: 14 checks
+python3 scripts/check_bom_parity.py   # BOM = sch = PCB
+python3 scripts/check_pin_net_parity.py
+```
+
+## Safety
+
+- Never attach a raw LiPo to J8/J9/J10/J11 — charging/protection live in a **not-yet-selected**
+  external protected system (`hardware/power/REQUIREMENTS.md`).
+- The battery subsystem must be reviewed by a qualified person before physical assembly.
+- No claim on this repo implies fabricated hardware or tests that were not actually run.
 
 ---
 

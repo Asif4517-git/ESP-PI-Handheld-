@@ -1,5 +1,10 @@
 # ASIF | HANDHELD V1 — Project Status Report
 
+> **Post-audit update (same day):** the repository has since been restructured per spec §16
+> (Rev C extracted to `hardware/kicad/`, firmware/protocol/software foundations added, docs site
+> created). This report remains the *as-found* audit record — gaps listed here were real at audit
+> time; their remediation status lives in `docs/DEVELOPMENT_CHECKLIST.md` and `tests/results/`.
+
 **Audit date:** 2026-12-19
 **Audited revision:** Rev C (`Handheld_V1_RevC.zip`, commit `a0ca056`)
 **Auditor note:** This report is a *file-level and design-level* audit. KiCad was not available in the audit environment, so ERC/DRC results below are **as reported in the release files**, not independently re-run. No physical hardware has been measured or tested.

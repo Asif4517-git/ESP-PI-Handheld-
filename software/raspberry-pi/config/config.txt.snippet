@@ -1,0 +1,15 @@
+# ASIF | HANDHELD V1 — additions to /boot/config.txt (Raspberry Pi Zero 2 W)
+# *** VERIFY on the device before trusting: overlays depend on kernel version ***
+# Display: 2.4" ILI9341 SPI (MOSI=10 SCLK=11 CE0=8 DC=25 RESET=24 backlight=23)
+#   Step 1: try the kernel's ili9341 overlay (rotation to taste)
+# dtoverlay=ili9341,rotate=90,speed=40000000
+#   Step 2 (if too slow for emulation): fbcp-ili9341 instead + spi-bcm2835 overclock
+# Audio: I2S to MAX98357A (BCLK=18 LRCLK=19 DOUT=21)
+#   Evaluate overlays present in /boot/overlays on the actual image; if none fit,
+#   add a simple-audio-card DT overlay — DO NOT guess: check first.
+# dtparam=audio=off          # onboard audio unused
+# UART to ESP32 (TX=14 RX=15) — keep console OFF this UART:
+# dtoverlay=disable-bt       # only if Bluetooth is unused AND serial console must be free
+# enable_uart=1
+# Console on the ESP UART would corrupt the protocol — use:
+# cmdline.txt: console=serial0,115200 removed; add kgdboc later only if debugging

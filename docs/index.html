@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASIF | HANDHELD V1 — dual-processor retro handheld & cyberdeck</title>
+<meta name="description" content="Custom handheld console: Raspberry Pi Zero 2 W + ESP32, custom carrier PCB, retro gaming, portable Linux, GPIO expansion.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="sitebar"><div class="wrap">
+  <span class="brand">ASIF · HANDHELD V1</span>
+  <nav>
+    <a href="index.html" class="active">overview</a>
+    <a href="hardware.html">hardware</a>
+    <a href="pin-guide.html">pin guide</a>
+    <a href="software.html">software</a>
+    <a href="roadmap.html">roadmap</a>
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-" target="_blank" rel="noopener">github ↗</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="tag">Raspberry Pi Zero 2 W × ESP32 · custom carrier PCB</div>
+  <h1>ASIF <span class="thin">|</span> HANDHELD V1<br><span class="thin">Designed from scratch. Built to expand.</span></h1>
+  <p class="lede">A battery-powered handheld that is a retro gaming console, a portable Linux computer,
+  an ESP32 development platform, a GPIO expansion board and a cyberdeck — one custom PCB,
+  no jumper-wire dev-board salad.</p>
+  <div class="badges">
+    <span class="badge warn">hardware rev C · engineering preview</span>
+    <span class="badge stop">do not fabricate · do not power</span>
+    <span class="badge ok">47/47 BOM-sch-pcb parity verified</span>
+    <span class="badge ok">242/242 pin nets verified</span>
+    <span class="badge ok">protocol + firmware logic host-tested</span>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2><span class="no">01</span>What it is</h2>
+  <p class="sub">Two processors, one clean product.</p>
+  <div class="grid">
+    <div class="card anim"><h3>🎮 Retro gaming</h3><p>NES → PS1 via libretro cores on the Pi, 2.4″ 320×240 SPI TFT, physical D-pad / ABXY / dual analog sticks.</p></div>
+    <div class="card anim"><h3>🐧 Portable Linux</h3><p>Raspberry Pi OS Lite, custom SDL2 launcher, USB-A host for keyboard/mouse/drives over OTG.</p></div>
+    <div class="card anim"><h3>🧠 ESP32 manager</h3><p>Buttons, joysticks, battery telemetry, fan, power-button UX, deep-sleep standby, SD storage, expansion GPIO.</p></div>
+    <div class="card anim"><h3>🔧 Expansion platform</h3><p>I2C + UART + 3.3 V GPIO header (GPIO36/39 input-only), separate UART protocol with CRC and heartbeats.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">02</span>System architecture</h2>
+  <p class="sub">Pi computes. ESP32 manages hardware. One isolated UART between them.</p>
+  <table>
+    <tr><th>Plane</th><th>Raspberry Pi Zero 2 W</th><th>ESP32 38-pin DevKit</th></tr>
+    <tr><td><b>Compute</b></td><td>Linux, emulation, UI, audio, USB, Wi-Fi</td><td>real-time I/O, power sequencing</td></tr>
+    <tr><td><b>Inputs</b></td><td>receives virtual uinput gamepad</td><td>13 buttons via MCP23017 @0x20 + power key + 2 joysticks</td></tr>
+    <tr><td><b>Storage</b></td><td>microSD (OS)</td><td>own SPI microSD module</td></tr>
+    <tr><td><b>Link</b></td><td>UART GPIO14/15</td><td>UART GPIO17/16 — through <b>TXU0202</b> level/isolation buffer</td></tr>
+    <tr><td><b>Power</b></td><td>switched 5 V branch (ESP-controlled)</td><td>always-on standby rail, deep-sleep capable</td></tr>
+  </table>
+  <div class="callout">The carrier PCB contains <b>no charger and no raw battery terminals</b> — charging &amp; protection live in an
+  external protected power system that is <b>not selected yet</b> (blocker H1). J8/J9/J10/J11 are provisional interfaces, not a product pinout.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">03</span>Hardware at a glance</h2>
+  <p class="sub">Rev C routed preview — 184 × 102 mm, 2-layer, all module sockets removable.</p>
+  <div class="renders">
+    <figure><img src="assets/pcb-front.svg" alt="Rev C front routed review render" loading="lazy">
+      <figcaption>F.svg — front copper review render (concept view, NOT fabricated hardware)</figcaption></figure>
+    <figure><img src="assets/pcb-back.svg" alt="Rev C back routed review render" loading="lazy">
+      <figcaption>B.svg — back copper review render (concept view, NOT fabricated hardware)</figcaption></figure>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3 class="k">184 × 102 mm</h3><p>Chamfered outline — provisional; enclosure comes after physical fit check.</p></div>
+    <div class="card"><h3 class="k">0.16 / 0.15 mm</h3><p>Min trace / clearance (changed from V1 — confirm with fab).</p></div>
+    <div class="card"><h3 class="k">47 components</h3><p>BOM = schematic = PCB, verified by script. Sockets &amp; mounting hardware still to add.</p></div>
+    <div class="card"><h3 class="k">0 ERC / 0 DRC</h3><p>As reported in release files — with all-passive symbols, ERC proves connectivity only. See the audit report.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">04</span>Project status</h2>
+  <p class="sub">Honest status — updated 2026-12-19.</p>
+  <table>
+    <tr><th>Area</th><th>Status</th></tr>
+    <tr><td>Rev C KiCad project, pin guide, BOM, ERC/DRC reports</td><td>✅ published in repo</td></tr>
+    <tr><td>Independent audit: parity scripts, electrical review, blocker list</td><td>✅ <code>docs/PROJECT_STATUS_REPORT.md</code></td></tr>
+    <tr><td>UART protocol spec + Python/C implementations</td><td>✅ cross-tested (95 checks)</td></tr>
+    <tr><td>ESP32 firmware modules (buttons, power FSM, framing…)</td><td>✅ host-tested (33 checks) · ⏳ needs real <code>pio run</code></td></tr>
+    <tr><td>Pi hub daemon, power service, monitor</td><td>✅ unit + smoke tested · ⏳ needs real UART</td></tr>
+    <tr><td>Power system selection (charger/manager/battery)</td><td>🔴 blocker H1 — requirements drafted, selection pending</td></tr>
+    <tr><td>Mechanical verification, mounting holes, antenna keep-outs</td><td>🔴 blockers H2/H3/H5 — measurement worksheet ready</td></tr>
+    <tr><td>Custom launcher UI, emulators, enclosure, Gerbers</td><td>⏳ phased — see <a href="roadmap.html">roadmap</a></td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">05</span>Start here</h2>
+  <div class="grid">
+    <div class="card"><h3><a href="hardware.html">Hardware</a></h3><p>PCB facts, BOM gaps, power requirements, verification checklists.</p></div>
+    <div class="card"><h3><a href="pin-guide.html">Interactive pin guide</a></h3><p>Every connector &amp; IC pin with its net — searchable.</p></div>
+    <div class="card"><h3><a href="software.html">Software</a></h3><p>Protocol, firmware modules, Pi services, OS/launcher plan.</p></div>
+    <div class="card"><h3><a href="roadmap.html">Roadmap</a></h3><p>Phases 1–11 with prioritized checklist and evidence rule.</p></div>
+  </div>
+  <div class="callout stop"><b>Safety:</b> never attach a raw LiPo to J8/J9/J10/J11. The battery subsystem must be reviewed by a
+  qualified person before any physical assembly. This site never claims fabricated hardware or test results that were not run.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="credit">Designed and developed by Asif</div>
+  <div>Portfolio: <a href="https://asif4517-git.github.io/" target="_blank" rel="noopener">asif4517-git.github.io</a></div>
+  <div class="links">
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-" target="_blank" rel="noopener">GitHub repository ↗</a>
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-/releases" target="_blank" rel="noopener">Releases ↗</a>
+    <span>Rev C · engineering preview · 2026</span>
+  </div>
+</div></footer>
+</body>
+</html>

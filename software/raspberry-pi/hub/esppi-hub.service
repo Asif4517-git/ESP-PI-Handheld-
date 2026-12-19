@@ -1,0 +1,15 @@
+[Unit]
+Description=ASIF Handheld ESP32 link hub (UART + uinput + socket API)
+After=dev-serial0.device
+Wants=dev-serial0.device
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m esppi_hub.hub --serial /dev/serial0 --baud 115200
+WorkingDirectory=/opt/asif/esppi/hub
+Restart=always
+RestartSec=2
+User=pi
+
+[Install]
+WantedBy=multi-user.target

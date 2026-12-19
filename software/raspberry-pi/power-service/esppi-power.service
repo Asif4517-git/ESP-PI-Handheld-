@@ -1,0 +1,14 @@
+[Unit]
+Description=ASIF Handheld power service (ESP32 shutdown requests -> graceful halt)
+After=esppi-hub.service
+Requires=esppi-hub.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/asif/esppi/power-service/esppi_power.py
+Restart=always
+RestartSec=2
+User=pi
+
+[Install]
+WantedBy=multi-user.target

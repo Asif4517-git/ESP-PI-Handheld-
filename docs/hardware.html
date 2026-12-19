@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware · ASIF | HANDHELD V1</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="sitebar"><div class="wrap">
+  <span class="brand">ASIF · HANDHELD V1</span>
+  <nav>
+    <a href="index.html">overview</a>
+    <a href="hardware.html" class="active">hardware</a>
+    <a href="pin-guide.html">pin guide</a>
+    <a href="software.html">software</a>
+    <a href="roadmap.html">roadmap</a>
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-" target="_blank" rel="noopener">github ↗</a>
+  </nav>
+</div></div>
+
+<section><div class="wrap">
+  <header class="hero" style="padding-bottom:10px">
+    <div class="tag">rev C · carrier motherboard</div>
+    <h1>Hardware</h1>
+    <p class="lede">Everything below is measured from the released Rev C files or explicitly marked pending.
+    Nothing is claimed as fabricated or electrically proven.</p>
+  </header>
+
+  <h2><span class="no">01</span>Board facts (from the files)</h2>
+  <table>
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Outline</td><td>184.00 × 102.00 mm (bbox from Edge.Cuts), chamfered corners</td></tr>
+    <tr><td>Stackup</td><td>2 layers, 1.6 mm, GND pour on both sides</td></tr>
+    <tr><td>Design rules</td><td>min trace 0.16 mm, clearance 0.15 mm, vias 0.6/0.3 mm</td></tr>
+    <tr><td>Tracks</td><td>776 segments — 0.16 mm signals ×528, 0.32 mm ×197, 1.04 mm power ×51</td></tr>
+    <tr><td>Nets</td><td>58 named + 44 explicit NC = 102 · 47 footprints</td></tr>
+    <tr><td>Silkscreen</td><td>489 text objects, labels both faces, ≥0.81 mm</td></tr>
+    <tr><td>Mounting holes</td><td><b>0 — blocker H3</b></td></tr>
+    <tr><td>Antenna keep-outs</td><td><b>none defined — blocker H5</b></td></tr>
+  </table>
+
+  <h2 style="margin-top:34px"><span class="no">02</span>Main modules</h2>
+  <table>
+    <tr><th>Ref</th><th>Module</th><th>Side</th><th>Note</th></tr>
+    <tr><td>J1</td><td>Raspberry Pi Zero 2 W (40-pin socket)</td><td>back</td><td>USB host via separate OTG harness → J14 → USB-A (J15)</td></tr>
+    <tr><td>J2</td><td>ESP32 38-pin DevKit (2×19, 25.4 mm rows — <b>measure yours</b>)</td><td>back</td><td>JP1 supply isolation shunt</td></tr>
+    <tr><td>J3</td><td>2.4″ ILI9341 TFT 320×240 (14-pin)</td><td>front</td><td>onboard SD slot intentionally unused; VCC on switched 5 V — verify 5 V tolerance</td></tr>
+    <tr><td>J4/J5</td><td>KY-023 analog joysticks</td><td>front</td><td>3.3 V analog → ADC1; clicks L3/R3 via expander</td></tr>
+    <tr><td>J6</td><td>SPI microSD module (rotated 180° in Rev C)</td><td>back</td><td>card opening ~0.5 mm inside outline — confirm reach past enclosure edge</td></tr>
+    <tr><td>J7</td><td>SmartElex MAX98357A I2S amp</td><td>back</td><td>speaker on amp screw terminal only; 25×25 mm clearance unverified</td></tr>
+    <tr><td>U1</td><td>MCP23017 GPIO expander @0x20</td><td>back</td><td>13 active-low buttons, firmware enables pull-ups</td></tr>
+    <tr><td>U2</td><td>TXU0202 dual-supply UART buffer</td><td>back</td><td>prevents back-powering across rail domains</td></tr>
+    <tr><td>SW1–12</td><td>6 mm tactiles: D-pad, ABXY, START/SELECT/MENU, POWER</td><td>front</td><td>footprints DRAFT — verify leg pitch</td></tr>
+  </table>
+
+  <h2 style="margin-top:34px"><span class="no">03</span>Power architecture</h2>
+  <div class="grid">
+    <div class="card"><h3 class="k">J8 — 5V standby</h3><p>Always-on regulated 5 V from the external protected manager → ESP32 (via JP1) + SD module.</p></div>
+    <div class="card"><h3 class="k">J9 — 5V switched</h3><p>Pi branch + display + amp + fan. ESP drops it after graceful shutdown.</p></div>
+    <div class="card"><h3 class="k">J10 — enable</h3><p>3.3 V logic from ESP GPIO25 (100k pull-down = Pi OFF at boot). Provisional.</p></div>
+    <div class="card"><h3 class="k">J11 — telemetry I2C</h3><p>3.3 V SDA/SCL for the (TBD) fuel gauge. <b>Never a raw cell.</b></p></div>
+  </div>
+  <div class="callout stop"><b>Blocker H1:</b> charger, protection, fuel gauge and power manager are <b>not selected</b>.
+  Requirements are drafted in <code>hardware/power/REQUIREMENTS.md</code> — selection + qualified review happen before any battery is connected.</div>
+
+  <h2 style="margin-top:34px"><span class="no">04</span>BOM gaps (beyond the 47 placed parts)</h2>
+  <table>
+    <tr><th>#</th><th>Missing from BOM</th><th>Qty</th></tr>
+    <tr><td>1</td><td>Female sockets: Pi 2×20, ESP32 2×19, TFT 1×14, joy 2×5, SD 1×6, amp 1×7</td><td>set</td></tr>
+    <tr><td>2</td><td>Mounting holes / standoffs (none on PCB)</td><td>TBD</td></tr>
+    <tr><td>3</td><td>USB ESD protection (proposed — decision pending)</td><td>1</td></tr>
+    <tr><td>4</td><td>Test points (5V_STANDBY, 5V_PI, ESP_3V3, GND)</td><td>≥4</td></tr>
+    <tr><td>5</td><td>OTG harness, speaker (4–8 Ω), fan, protected battery system</td><td>1 ea</td></tr>
+  </table>
+  <p class="sub">Full list with derivations: <code>hardware/bom/BOM_gaps.md</code> · placed parts: <code>hardware/kicad/BOM_draft.csv</code></p>
+
+  <h2 style="margin-top:34px"><span class="no">05</span>Verification status</h2>
+  <ul class="check">
+    <li class="done">BOM ↔ schematic ↔ PCB reference parity — 47/47 (scripted, 2026-12-19)</li>
+    <li class="done">pin_assignments.csv ↔ PCB pad nets — 242/242 (scripted)</li>
+    <li class="done">Rev B ↔ Rev C pin map comparison — no electrical changes</li>
+    <li>ERC/DRC re-run in KiCad 10 on a real machine (release files say 0/0; not re-run in audit env)</li>
+    <li>All six <code>_DRAFT</code> footprints measured against physical modules</li>
+    <li>TFT 5 V tolerance + backlight LED current characterized</li>
+    <li>Mounting holes + antenna keep-outs added</li>
+    <li>USB ESD/impedance/current review</li>
+    <li>Power system selected &amp; reviewed by a qualified person</li>
+    <li>Gerbers generated only after every item above is signed off</li>
+  </ul>
+  <p class="sub">Full checklist: <code>hardware/verification/REVIEW_CHECKLIST.md</code> · worksheet: <code>hardware/verification/MEASUREMENTS.md</code></p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="credit">Designed and developed by Asif</div>
+  <div class="links">
+    <a href="index.html">← overview</a>
+    <a href="pin-guide.html">pin guide →</a>
+    <a href="https://github.com/Asif4517-git/ESP-PI-Handheld-" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div></footer>
+</body>
+</html>
