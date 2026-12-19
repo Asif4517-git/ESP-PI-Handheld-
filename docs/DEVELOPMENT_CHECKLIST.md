@@ -30,8 +30,8 @@ Legend: **P0** = blocks everything downstream · **P1** = needed for first power
 - [ ] **P0** **Button mechanics**: verify SW_PUSH_6mm legs fit intended sockets/carriers; decide fixed vs removable buttons (spec §5)
 - [ ] **P0** Independent **schematic review** vs datasheets (MCP23017, TXU0202, AO3400A/3401A, SS14, ILI9341 module) — ERC can't help (all pins `passive`)
 - [ ] **P1** **TFT voltage compatibility** (5 V on VCC?) + **backlight LED current** → decide whether backlight high-side stays on Pi 3.3 V (blocker H4)
-- [ ] **P1** Add **mounting holes** (blocker H3) — ask before layout changes
-- [ ] **P1** Add **antenna keep-out zones** for Pi + ESP32 (blocker H5)
+- [x] **P1** Add **mounting holes** (blocker H3) — **DONE 2026-12-19 (Rev C1)**: H1 (36,40) H2 (198,52) H3 (26,116) H4 (198,116), M2.5 NPTH 2.7 mm, board-only footprints, >=2 mm copper / >=4 mm edge clearance verified by `scripts/apply_rev_c1.py`. Corner positions offset around J13/J6 — confirm against the enclosure.
+- [x] **P1** Add **antenna keep-out zones** for Pi + ESP32 (blocker H5) — **DONE 2026-12-19 (Rev C1)**: `PI_ANTENNA_KEEPOUT` (110–126.5, 44.6–56.6) and `ESP32_ANTENNA_KEEPOUT` (136.5–141, 82.5–100), F.Cu+B.Cu, zero copper inside; `/BTN_MENU` re-routed around the ESP zone (routing change only, same net/endpoints). Positions derived from references, not measurement — physical confirmation still required.
 - [ ] **P1** **USB review**: ESD part decision, VBUS current budget from Pi OTG, D+/D− return-path/layout pass, strain relief for OTG harness (blocker H6)
 - [ ] **P1** Power-distribution IR-drop/thermal check with real load estimates (1.04 mm traces, 0.3 mm vias, no power pour)
 - [ ] **P1** Complete **BOM**: female sockets/headers (Pi 2×20, ESP32 2×19, TFT 14, joy 2×5, SD 6, amp 7), ESD, test points, mounting hardware, speaker/fan/battery as separate lines

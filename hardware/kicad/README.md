@@ -1,4 +1,4 @@
-# Asif | Handheld V1 • Rev C
+# Asif | Handheld V1 • Rev C1
 Routed engineering preview. Do not fabricate or power.
 Two layers, minimum trace 0.16 mm and clearance 0.15 mm. These rules changed from V1. Confirm fabrication tolerances. See erc.txt and drc.txt for checks and exclusions. Passive schematic pins limit electrical validation. USB data uses opposite layers without controlled impedance. Review return paths, antenna keepouts, voltage drop and thermal/current limits. Firmware is required.
 Open Pin_Guide.html offline. Pad_locations.csv uses the front view for both sides. No joystick screw locations assumed.
@@ -41,16 +41,16 @@ The Pi documentation recommends a 5V 2.5A supply for the Zero series; that is a 
 - ESP32 reference spacing: 25.4 mm between header rows, 2.54 mm pitch. Some 38-pin clones have different spacing; measure the real board.
 - Display reference module: approximately 77.18 x 42.72 mm; 14-pin header. Joystick board reference: approximately 34 x 26 mm plus header clearance. SD adapter approximately 42 x 24 mm. SmartElex amplifier uses a 25 x 25 mm clearance reservation only; this is not a verified board dimension.
 - The button footprints are provisional four-hole tactile-switch footprints; determine whether appropriate individual receptacles/carriers can securely hold the actual switches, if removable buttons are required. Do not assume the bare switch legs fit an ordinary 2.54 mm strip.
-- Module standoffs, mounting holes, right-angle socket types, exact USB connector orientation/outlet, antenna clearance and access to the Pi's microSD slot need physical confirmation. The board outline has not been drilled for mounting hardware.
+- ~~The board outline has not been drilled for mounting hardware.~~ **Rev C1: four M2.5 (2.7 mm) NPTH mounting holes H1–H4 are now placed** (H1 36,40; H2 198,52; H3 26,116; H4 198,116 in board coordinates). Standoff positions still need physical confirmation against the real modules and enclosure; corner holes were offset because J13 (top-left) and J6 (top-right) occupy the corners.
 - Pi USB host data comes from the Pi micro-USB OTG data connector over a short fitted internal harness to J14 and the board USB-A receptacle, not through the 40-pin GPIO header. Verify connector strain relief, USB routing and ESD before release.
 
 ## Remaining work prior to manufacture
 
 - Select a compatible fully protected power system; verify its interface, current capability, standby consumption and safe charge/use behavior.
 - Measure the actual ESP32 row spacing, TFT mounting coordinates and connector geometry, joystick and SD module mounting/connector locations, fan dimensions/current and speaker impedance/power.
-- Confirm the Pi header/socket orientation, module clearance, ESP32/Raspberry Pi antenna keep-outs, and whether the button modules can be removed reliably.
+- Confirm the Pi header/socket orientation, module clearance, and whether the button modules can be removed reliably. **Rev C1: antenna keep-out rule areas are now on the PCB** (`PI_ANTENNA_KEEPOUT` x110–126.5 y44.6–56.6 and `ESP32_ANTENNA_KEEPOUT` x136.5–141 y82.5–100, both F.Cu+B.Cu, tracks/vias/pads/pours not allowed). They were derived from Pi/ESP antenna-location references, NOT from a physical measurement — verify against the real modules before ordering.
 - Verify the TFT LED pin current and backlight control polarity, speaker fit, I2C pull-up loading, MOSFETs and power connector ratings. The draft backlight high-side switch uses the Pi 3.3V domain; adjust after LED input characterization.
-- Review the USB ESD/impedance layout, power distribution, decoupling, ground planes and all copper routing using actual parts. Add required mounting holes and final markings.
+- Review the USB ESD/impedance layout, power distribution, decoupling, ground planes and all copper routing using actual parts. Mounting holes added in Rev C1; final silkscreen markings still open.
 - Perform schematic electrical review, ERC/DRC and independent layout review before generating any fabrication outputs. The custom module symbols are primarily pin maps, so they are not a substitute for electrical validation.
 - Create Raspberry Pi display, I2S audio and UART/gamepad software plus ESP32 firmware, fan control, power sequencing and battery telemetry.
 - Bring up the logic with a suitable regulated external supply before battery integration.
@@ -77,3 +77,32 @@ Reference module dimensions identify a likely form factor, not proof of a physic
 - Labels use at least 0.81 mm text, G followed by a number indicates GPIO. NC indicates unused pins; labels are pin names, and a name alone does not mean a connection is assigned.
 - SMD pads with fabrication-layer fallback: R8.2; U1.18, .19, .20, .21, .22, .23, .25, .26, .28; U2.3, .7.
 - Final configured checks: 0 ERC violations, 0 DRC violations, 0 unconnected pads, 0 schematic parity issues. Hardware, physical fit, USB integrity and power review remain outstanding.
+
+## Rev C1 changes (2026-12-19) — mechanical completion only, NO electrical changes
+
+- **4x M2.5 mounting holes (H1–H4)**, NPTH 2.7 mm, `board_only` footprints (in BOM + PCB, intentionally not in the schematic — parity checker allows exactly this set):
+  - H1 (36, 40) — top-left quadrant; the true corner is occupied by J13 + I2C routing
+  - H2 (198, 52) — top-right quadrant; the true corner is occupied by the J6 microSD module
+  - H3 (26, 116) — bottom-left, 6 mm from the edges
+  - H4 (198, 116) — bottom-right, 6 mm from the edges
+  - All four verified >= 2 mm to the nearest copper feature (track/via/pad) and >= 4 mm to the board edge/chamfers.
+- **2 antenna keep-out rule areas x 2 layers (4 zones total)**: see the exact rectangles above. Zones forbid tracks, vias, pads and copper pours; footprints allowed (the modules sit there by design).
+  - Verified programmatically: zero copper features intersect either rectangle.
+- **`/BTN_MENU` re-route (F.Cu)**: the old diagonal (122.6,105.5)→(152.9,75.2) crossed the ESP keep-out. Replaced with a 6-segment path (122.6,105.5)→(140,105.5)→(143,102.5)→(146,96)→(150,92)→(150,78)→(152.9,75.2), same net, same endpoints, verified >= 0.15 mm clearance to every foreign track/via/pad and >= 0.25 mm to the board edge, no keep-out entry. **This is a routing change, not a net change** — verify it visually in KiCad.
+- Schematic title block bumped to **Rev C1** with an explicit "mechanical only" comment. `scripts/apply_rev_c1.py` reproduces the whole edit (verification-gated; it refuses to write if any check fails).
+- `fp-lib-table` now maps the standard `MountingHole` library (stock KiCad footprints).
+
+**What did NOT change:** nets, netlist, component choices, GPIO assignments, outline, or any electrical rule.
+
+## Test this PCB yourself in KiCad (on your PC)
+
+1. Extract the whole repository/ZIP to a local folder (keep `Handheld.pretty`, `fp-lib-table`, `sym-lib-table` next to the project).
+2. Open `Handheld_V1.kicad_pro` with **KiCad 10**.
+3. Open the PCB editor and **refill zones first**: press `B` (or Edit → Fill All Zones). The stored fills predate Rev C1 edits and will look stale until you do this — this is expected.
+4. Run **Inspect → Design Rules Checker → Run DRC**. Expect: 0 errors after the refill. If anything is reported, save the DRC report and compare it with `drc.txt` (the Rev C baseline).
+5. Visually review the re-route: select the `/BTN_MENU` net (hover + `E`) and confirm the new path around the ESP keep-out area, then check the two `*_KEEPOUT` zones (they show as hatched areas on F.Cu and B.Cu).
+6. Check the four holes H1–H4 against your enclosure drawing (edge distances above).
+7. In the schematic editor run ERC for comparison with `erc.txt` (the schematic itself was only touched in the title block).
+8. Do **not** generate fabrication outputs until the physical checks in `hardware/verification/REVIEW_CHECKLIST.md` are signed off — DRC passing means geometry obeys the rules, not that the board works.
+
+**Honest status:** the Rev C1 edits were verified programmatically (clearance/keepout/hole checks, see `scripts/apply_rev_c1.py`), but KiCad ERC/DRC has **not** been executed in this environment. Your run in step 4 is the authoritative check.

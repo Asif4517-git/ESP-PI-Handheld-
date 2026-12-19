@@ -15403,14 +15403,6 @@
 		(uuid "fe3c6d0d-e285-49f5-9490-d8b220f7a2e7")
 	)
 	(segment
-		(start 122.6 105.5)
-		(end 152.9 75.2)
-		(width 0.16)
-		(layer "F.Cu")
-		(net "/BTN_MENU")
-		(uuid "05cedb94-b1a5-4aa3-ba98-0245008292c8")
-	)
-	(segment
 		(start 158.3 55.1)
 		(end 159.1 55.1)
 		(width 0.16)
@@ -26197,4 +26189,512 @@
 (gr_text "J15 USB-A" (at 186.0000 119.0000 0) (layer "B.SilkS") (uuid "7a2712cb-758b-4731-b9c3-e38e79506c3c") (effects (font (size 0.9 0.9) (thickness 0.144)) (justify mirror)))
 (gr_text "J7 I2S AMP" (at 68.0000 105.0000 0) (layer "B.SilkS") (uuid "156fd312-54d6-4fb8-bce0-3ed12df30b89") (effects (font (size 0.9 0.9) (thickness 0.144)) (justify mirror)))
 (gr_text "J9 PI 5V" (at 35.0000 76.0000 0) (layer "B.SilkS") (uuid "0358cde6-14d7-4cb2-809f-a1e67e4da76a") (effects (font (size 0.9 0.9) (thickness 0.144)) (justify mirror)))
+	(segment
+		(start 122.6 105.5)
+		(end 140 105.5)
+		(width 0.16)
+		(layer "F.Cu")
+		(net "/BTN_MENU")
+		(uuid "6fcb22cb-6ee2-45a0-a5f4-08ac0e5e002a")
+	)
+	(segment
+		(start 140 105.5)
+		(end 143 102.5)
+		(width 0.16)
+		(layer "F.Cu")
+		(net "/BTN_MENU")
+		(uuid "d31a9b6c-fbd7-45bd-a573-afc00a5e8da3")
+	)
+	(segment
+		(start 143 102.5)
+		(end 146 96)
+		(width 0.16)
+		(layer "F.Cu")
+		(net "/BTN_MENU")
+		(uuid "598626e5-d544-423b-98b2-0a665dbb13c5")
+	)
+	(segment
+		(start 146 96)
+		(end 150 92)
+		(width 0.16)
+		(layer "F.Cu")
+		(net "/BTN_MENU")
+		(uuid "0fa159c6-e1fb-4a60-95c8-e7860bfd7220")
+	)
+	(segment
+		(start 150 92)
+		(end 150 78)
+		(width 0.16)
+		(layer "F.Cu")
+		(net "/BTN_MENU")
+		(uuid "e7d2b0c6-4c3a-4420-aa79-76beb8e1f8e1")
+	)
+	(segment
+		(start 150 78)
+		(end 152.9 75.2)
+		(width 0.16)
+		(layer "F.Cu")
+		(net "/BTN_MENU")
+		(uuid "a324cd24-6abd-484b-b509-8cc70ee1f029")
+	)
+	(footprint "MountingHole:MountingHole_2.7mm_M2.5"
+		(layer "F.Cu")
+		(uuid "e333c1b2-0246-41d5-a356-f438b9263d0e")
+		(at 36 40)
+		(descr "Mounting Hole 2.7mm, no annular, M2.5")
+		(tags "mounting hole 2.7mm no annular m2.5")
+		(property "Reference" "H1"
+			(at 0 -3.7 0)
+			(layer "F.SilkS")
+			(uuid "b4c52ac3-c61a-49ea-b6f1-076b7a9ace27")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.7mm_M2.5"
+			(at 0 3.7 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "735ce7e1-bad1-4947-a399-67b71c1a2ed0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d8a5fec-b65f-4db2-98b8-b65865417828")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2173ae0-6081-4cbf-b33e-6a981837bef6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr through_hole board_only exclude_from_pos_files)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.7 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "bbbb034c-55ab-437d-bd96-95ef5547f6bd")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.95 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "e4333faf-5179-4c78-a54c-300fa62f7f1e")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "ff2d20a8-b11a-4281-b1b2-8b548d2b634a")
+		)
+	)
+	(footprint "MountingHole:MountingHole_2.7mm_M2.5"
+		(layer "F.Cu")
+		(uuid "5beee994-5734-4383-854b-e44afe0fb3bb")
+		(at 198 52)
+		(descr "Mounting Hole 2.7mm, no annular, M2.5")
+		(tags "mounting hole 2.7mm no annular m2.5")
+		(property "Reference" "H2"
+			(at 0 -3.7 0)
+			(layer "F.SilkS")
+			(uuid "f5aba4e2-4bbc-402f-a401-964744723043")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.7mm_M2.5"
+			(at 0 3.7 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "defb9187-c491-4436-a6c8-52c2a9a96cbb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c57c26cf-d5d4-4444-87de-9f4697838002")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8fb1d542-ea0d-432b-8dbf-1b5d3a01c7b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr through_hole board_only exclude_from_pos_files)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.7 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "8a3673d4-5d0e-4c1a-9fd8-60a423ca7583")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.95 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "9d1c8e82-bf84-4403-8b09-14b95fa5ad02")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "00aedca5-45f3-483c-9de4-cd2b0e7419b5")
+		)
+	)
+	(footprint "MountingHole:MountingHole_2.7mm_M2.5"
+		(layer "F.Cu")
+		(uuid "37028a0c-0c9a-42c2-bf23-6685557fdab2")
+		(at 26 116)
+		(descr "Mounting Hole 2.7mm, no annular, M2.5")
+		(tags "mounting hole 2.7mm no annular m2.5")
+		(property "Reference" "H3"
+			(at 0 -3.7 0)
+			(layer "F.SilkS")
+			(uuid "0665a9c4-c85c-4029-bfc9-8b24c850e0d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.7mm_M2.5"
+			(at 0 3.7 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a9874407-c666-4612-8992-511d7fc9bf90")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d62f0bf3-bf82-43fd-97db-0edb89e423f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17b116f9-00be-44fb-8c22-223aadbd4dd7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr through_hole board_only exclude_from_pos_files)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.7 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "8d07c534-d1be-4cea-a981-583e5b819ddf")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.95 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "addc3227-a88a-4e9c-a85d-b515dd131ff8")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "f7a58ec0-f174-422d-b7f8-e6d933771b50")
+		)
+	)
+	(footprint "MountingHole:MountingHole_2.7mm_M2.5"
+		(layer "F.Cu")
+		(uuid "df23f00e-4384-4922-87b2-6c9e5a70526a")
+		(at 198 116)
+		(descr "Mounting Hole 2.7mm, no annular, M2.5")
+		(tags "mounting hole 2.7mm no annular m2.5")
+		(property "Reference" "H4"
+			(at 0 -3.7 0)
+			(layer "F.SilkS")
+			(uuid "23ef799d-c3b8-4db9-97da-756e40ab7183")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.7mm_M2.5"
+			(at 0 3.7 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3c3778d-c359-4517-b88e-7b6fa98c72a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed69985a-48b4-4a84-83b8-62dd9123382f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de205d33-7f70-4026-a3c4-cefd049c4fe6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr through_hole board_only exclude_from_pos_files)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.7 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "4d2f9f5b-c10d-4087-aa9f-f444d6d88c29")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.95 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "2e506941-d933-46e2-a358-bb34984c0cc9")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "e7cc9751-128a-40c0-82a3-87fdb9afb822")
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "914fb81a-08ab-4f45-afc1-ab96c63621b6")
+		(name "PI_ANTENNA_KEEPOUT")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 110 44.6) (xy 126.5 44.6) (xy 126.5 56.6) (xy 110 56.6)
+			)
+		)
+	)
+	(zone
+		(layer "B.Cu")
+		(uuid "76762e30-b8c1-4fcb-b68a-9062200ab198")
+		(name "PI_ANTENNA_KEEPOUT")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 110 44.6) (xy 126.5 44.6) (xy 126.5 56.6) (xy 110 56.6)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "da6b6a67-b83d-4ec5-b095-83a5525e30cc")
+		(name "ESP32_ANTENNA_KEEPOUT")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 136.5 82.5) (xy 141 82.5) (xy 141 100) (xy 136.5 100)
+			)
+		)
+	)
+	(zone
+		(layer "B.Cu")
+		(uuid "3f71e275-dfc8-4c4b-aaca-de1933413524")
+		(name "ESP32_ANTENNA_KEEPOUT")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 136.5 82.5) (xy 141 82.5) (xy 141 100) (xy 136.5 100)
+			)
+		)
+	)
 )

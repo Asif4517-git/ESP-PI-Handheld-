@@ -17,7 +17,7 @@ This file lists what is **missing from that BOM** to build a complete unit. Quan
 | 7 | Tactile switches 6 mm four-leg, matched to footprint | 12 | SW1–SW12 | Footprint flagged DRAFT — verify leg pitch before ordering |
 | 8 | USB ESD protection array (USBLC6-2SC6 or equiv.) | 1 | D+/D− at J15 | *Proposed* — decide during USB review (blocker H6); schematic change required |
 | 9 | Test points (loop/through-hole) | ≥4 | — | Suggested: 5V_STANDBY, 5V_PI_SWITCHED, ESP_3V3, GND (spec §5) |
-| 10 | Mounting holes / standoffs M2.5 or M3 | TBD | **0 exist on PCB** | Blocker H3 — layout change required in KiCad |
+| 10 | Mounting holes / standoffs M2.5 or M3 | TBD | **4x M2.5 NPTH holes H1–H4 on PCB (Rev C1)** | Blocker H3 resolved on the board; standoff/screw hardware + enclosure positions still TBD (corners offset around J13/J6) |
 | 11 | Pi micro-USB OTG → 4-wire harness (to J14) | 1 | J14 | Strain relief + connector orientation to verify |
 | 12 | Enclosure fan (5 V, 2-wire) | 1 | J12 | Current must be measured before MOSFET/trace sign-off |
 | 13 | Speaker, 4–8 Ω suitably rated | 1 | Amp screw terminal | Impedance/power still TBD (project README) |

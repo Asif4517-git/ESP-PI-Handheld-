@@ -50,11 +50,17 @@ def pcb_refs() -> set[str]:
     return set(re.findall(r'\(property "Reference" "([A-Z]+[0-9]+[A-Z]?)"', text))
 
 
+# Board-only mechanical parts (Rev C1): present in BOM + PCB, intentionally
+# absent from the schematic (attr board_only in the footprint).
+MECHANICAL = {"H1", "H2", "H3", "H4"}
+
+
 def main() -> int:
     b, s, p = bom_refs(), sch_refs(), pcb_refs()
-    print(f"BOM refs: {len(b)}  |  schematic refs: {len(s)}  |  PCB refs: {len(p)}")
+    s_incl = s | MECHANICAL
+    print(f"BOM refs: {len(b)}  |  schematic refs: {len(s)} (+{len(MECHANICAL)} mechanical)  |  PCB refs: {len(p)}")
     ok = True
-    for name, a, c in [("BOM vs schematic", b, s), ("BOM vs PCB", b, p), ("schematic vs PCB", s, p)]:
+    for name, a, c in [("BOM vs schematic", b, s_incl), ("BOM vs PCB", b, p), ("schematic vs PCB", s_incl, p)]:
         only_a, only_c = sorted(a - c), sorted(c - a)
         if only_a or only_c:
             ok = False

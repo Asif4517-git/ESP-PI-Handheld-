@@ -46,3 +46,7 @@ C5,100nF,1,Capacitor_SMD:C_0805_2012Metric,B,
 Q1,AO3400A N-MOS,1,Package_TO_SOT_SMD:SOT-23,B,Low-side fan switch. Verify fan stall current and transient suppression before release.
 D1,SS14,1,Diode_SMD:D_SMA,B,Cathode to 5V; transient clamp for switched fan.
 Q2,AO3401A P-MOS,1,Package_TO_SOT_SMD:SOT-23,B,High-side 3.3V driver; GPIO23 active low; verify actual TFT backlight pin current and Pi 3.3V supply load.
+H1,Mounting hole M2.5 NPTH (2.7mm),1,MountingHole:MountingHole_2.7mm_M2.5,B,"Rev C1 addition; M2.5 standoff/screw per enclosure; position avoids D-pad/J13 congestion."
+H2,Mounting hole M2.5 NPTH (2.7mm),1,MountingHole:MountingHole_2.7mm_M2.5,B,"Rev C1 addition; positioned clear of the J6 microSD module."
+H3,Mounting hole M2.5 NPTH (2.7mm),1,MountingHole:MountingHole_2.7mm_M2.5,B,Rev C1 addition.
+H4,Mounting hole M2.5 NPTH (2.7mm),1,MountingHole:MountingHole_2.7mm_M2.5,B,Rev C1 addition.
