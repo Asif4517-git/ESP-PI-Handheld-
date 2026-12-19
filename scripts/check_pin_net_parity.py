@@ -45,7 +45,7 @@ def iter_blocks(text: str, start: int) -> str:
 
 
 def pcb_pad_nets() -> dict[tuple[str, str], str | None]:
-    text = (K / "Handheld_V1.kicad_pcb").read_text(encoding="utf-8")
+    text = (ROOT / "Handheld_V1.kicad_pcb").read_text(encoding="utf-8")  # Rev C1: project at repo root
     out: dict[tuple[str, str], str | None] = {}
     for m in re.finditer(r"\(footprint ", text):
         fp = iter_blocks(text, m.start())

@@ -21,7 +21,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PCB = ROOT / "hardware" / "kicad" / "Handheld_V1.kicad_pcb"
+PCB = ROOT / "Handheld_V1.kicad_pcb"  # Rev C1 layout: project files at repo root
 
 MIN_CLR = 0.15      # mm, design rule from the release README
 EDGE_MIN = 0.25     # mm to Edge.Cuts

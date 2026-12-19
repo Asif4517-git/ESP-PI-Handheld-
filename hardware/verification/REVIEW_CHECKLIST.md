@@ -3,7 +3,7 @@
 Mirrors spec §18. **Tick only with evidence** (file, photo, test result, or reviewer sign-off). A green DRC does not prove electrical function.
 
 ## A. Files & parity
-- [ ] Open `../kicad/Handheld_V1.kicad_pro` in **KiCad 10** on a real machine (audit env had no KiCad — release-file reports were not re-run)
+- [ ] Open `Handheld_V1.kicad_pro` (repository root since Rev C1) in **KiCad 10** on a real machine (audit env had no KiCad — release-file reports were not re-run)
 - [ ] Re-run **ERC** → archive new `erc.txt` with date
 - [ ] Re-run **DRC** (include courtyard checks now — they were ignored) → archive `drc.txt`
 - [ ] Schematic ↔ PCB netlist parity re-checked

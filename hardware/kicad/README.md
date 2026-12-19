@@ -3,8 +3,8 @@ Routed engineering preview. Do not fabricate or power.
 Two layers, minimum trace 0.16 mm and clearance 0.15 mm. These rules changed from V1. Confirm fabrication tolerances. See erc.txt and drc.txt for checks and exclusions. Passive schematic pins limit electrical validation. USB data uses opposite layers without controlled impedance. Review return paths, antenna keepouts, voltage drop and thermal/current limits. Firmware is required.
 Open Pin_Guide.html offline. Pad_locations.csv uses the front view for both sides. No joystick screw locations assumed.
 
-1. Extract the entire ZIP to a folder. Do not separate the symbol/footprint library files.
-2. Open `Handheld_V1.kicad_pro` with KiCad 10.
+1. Extract the entire repository to a folder. Since Rev C1 the KiCad project files live **at the repository root**: `Handheld_V1.kicad_pro`, `Handheld_V1.kicad_pcb`, `Handheld_V1.kicad_sch`, `Handheld.kicad_sym`, `Handheld.pretty/`, `fp-lib-table`, `sym-lib-table`. Do not separate them.
+2. Open `Handheld_V1.kicad_pro` (repository root) with KiCad 10. This folder keeps the support files (BOM, pin maps, reports).
 3. Open the schematic editor or PCB editor from the project manager.
 4. F.svg and B.svg show routed review views.
 5. See `pin_assignments.csv` for all connector/IC pin assignments, `BOM_draft.csv` for the draft carrier-board parts, and `Handheld_V1_schematic.pdf` for a zoomable schematic preview.
@@ -96,8 +96,8 @@ Reference module dimensions identify a likely form factor, not proof of a physic
 
 ## Test this PCB yourself in KiCad (on your PC)
 
-1. Extract the whole repository/ZIP to a local folder (keep `Handheld.pretty`, `fp-lib-table`, `sym-lib-table` next to the project).
-2. Open `Handheld_V1.kicad_pro` with **KiCad 10**.
+1. Extract the whole repository to a local folder — the KiCad project files are at the repository root (keep them together with `Handheld.pretty/`, `fp-lib-table`, `sym-lib-table`).
+2. Open `Handheld_V1.kicad_pro` (repository root) with **KiCad 10**.
 3. Open the PCB editor and **refill zones first**: press `B` (or Edit → Fill All Zones). The stored fills predate Rev C1 edits and will look stale until you do this — this is expected.
 4. Run **Inspect → Design Rules Checker → Run DRC**. Expect: 0 errors after the refill. If anything is reported, save the DRC report and compare it with `drc.txt` (the Rev C baseline).
 5. Visually review the re-route: select the `/BTN_MENU` net (hover + `E`) and confirm the new path around the ESP keep-out area, then check the two `*_KEEPOUT` zones (they show as hatched areas on F.Cu and B.Cu).

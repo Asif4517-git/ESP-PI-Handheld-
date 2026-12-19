@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-K = ROOT / "hardware" / "kicad"
+K = ROOT / "hardware" / "kicad"   # support files (BOM, CSVs, reports)
+P = ROOT                          # KiCad project files at repo root (Rev C1 layout)
 
 
 def bom_refs() -> set[str]:
@@ -26,7 +27,7 @@ def bom_refs() -> set[str]:
 
 
 def sch_refs() -> set[str]:
-    text = (K / "Handheld_V1.kicad_sch").read_text(encoding="utf-8")
+    text = (P / "Handheld_V1.kicad_sch").read_text(encoding="utf-8")
     # Split away lib_symbols section (its Reference properties are "X"/"U" etc. templates)
     lib_end = text.find("(lib_symbols")
     if lib_end >= 0:
@@ -46,7 +47,7 @@ def sch_refs() -> set[str]:
 
 
 def pcb_refs() -> set[str]:
-    text = (K / "Handheld_V1.kicad_pcb").read_text(encoding="utf-8")
+    text = (P / "Handheld_V1.kicad_pcb").read_text(encoding="utf-8")
     return set(re.findall(r'\(property "Reference" "([A-Z]+[0-9]+[A-Z]?)"', text))
 
 

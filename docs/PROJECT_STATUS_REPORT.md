@@ -6,6 +6,8 @@
 > time; their remediation status lives in `docs/DEVELOPMENT_CHECKLIST.md` and `tests/results/`.
 
 **Audit date:** 2026-12-19
+
+**Rev C1 addendum (2026-12-19, later same day):** KiCad project files moved from `hardware/kicad/` to the **repository root** (user request — PCB file at top). Rev C1 mechanical completion also landed: mounting holes H1–H4, antenna keep-outs, /BTN_MENU re-route (commit `3eda9aa`) — blockers H3 and H5 are resolved on the board, pending physical verification.
 **Audited revision:** Rev C (`Handheld_V1_RevC.zip`, commit `a0ca056`)
 **Auditor note:** This report is a *file-level and design-level* audit. KiCad was not available in the audit environment, so ERC/DRC results below are **as reported in the release files**, not independently re-run. No physical hardware has been measured or tested.
 

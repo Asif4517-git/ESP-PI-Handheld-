@@ -4,9 +4,11 @@
 (Linux, emulation, UI, audio, USB) with an ESP32 38-pin DevKit (buttons, joysticks, battery telemetry,
 power management, fan, expansion) on one removable-module carrier PCB.
 
-> **Current revision: Rev C — routed engineering preview. Do not fabricate or power.**
-> The KiCad project is in [`hardware/kicad/`](hardware/kicad/) (also archived as
-> [`releases/Handheld_V1_RevC.zip`](releases/Handheld_V1_RevC.zip)).
+> **Current revision: Rev C1 — routed engineering preview (C1 = mechanical completion only). Do not fabricate or power.**
+> The KiCad project lives at the repository root: `Handheld_V1.kicad_pro` + `.kicad_pcb` + `.kicad_sch` +
+> `Handheld.kicad_sym` + `Handheld.pretty/` + `fp-lib-table` + `sym-lib-table`.
+> Support files (BOM, pin maps, ERC/DRC reports, schematic PDF) are in [`hardware/kicad/`](hardware/kicad/);
+> the original Rev C archive is [`releases/Handheld_V1_RevC.zip`](releases/Handheld_V1_RevC.zip).
 > Power system, mechanical fit and on-hardware firmware are still in progress.
 
 **Designed and developed by Asif** · [portfolio](https://asif4517-git.github.io/) ·
@@ -16,8 +18,8 @@ power management, fan, expansion) on one removable-module carrier PCB.
 
 | | |
 |---|---|
-| ✅ Verified | BOM=schematic=PCB 47/47 · pin nets 242/242 · Rev B↔C pin map unchanged · protocol 95 checks · firmware logic 33 checks · hub 14 checks — see [`tests/results/`](tests/results/) |
-| 🔴 Blockers | H1 power system not selected · H2 all module footprints DRAFT/unmeasured · H3 no mounting holes · H4 display voltage/backlight · H5 no antenna keep-outs |
+| ✅ Verified | BOM=schematic=PCB 51/51 (incl. H1–H4 mechanical) · pin nets 242/242 · Rev B↔C pin map unchanged · protocol 95 checks · firmware logic 33 checks · hub 14 checks — see [`tests/results/`](tests/results/) |
+| 🔴 Blockers | H1 power system not selected · H2 all module footprints DRAFT/unmeasured · H4 display voltage/backlight — *Rev C1 added mounting holes H1–H4 (H3) and antenna keep-outs (H5); physical verification still required* |
 | ⏳ Next | measure real modules → select power system → `pio run` → Pi image bring-up |
 
 Full audit: [`docs/PROJECT_STATUS_REPORT.md`](docs/PROJECT_STATUS_REPORT.md) ·

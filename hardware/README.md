@@ -2,7 +2,7 @@
 
 | Path | Contents |
 |---|---|
-| [`kicad/`](kicad/) | **Complete Rev C release, extracted exactly as shipped.** Self-contained KiCad 10 project — open `kicad/Handheld_V1.kicad_pro`. Do not separate library files. |
+| [`kicad/`](kicad/) | Support files for the KiCad project (draft BOM, pin maps, guides, ERC/DRC reports, schematic PDF). **The KiCad 10 project itself is at the repository root — open `Handheld_V1.kicad_pro`.** Keep the root project files together. |
 | [`bom/`](bom/) | BOM gap analysis (`BOM_gaps.md`) — missing orderable line items. Authoritative draft BOM: `kicad/BOM_draft.csv`. |
 | [`verification/`](verification/) | Measurement template + pre-fabrication review checklist. ERC/DRC reports: `kicad/erc.txt`, `kicad/drc.txt`. |
 | [`power/`](power/) | Power-system requirements for the external protected manager (blocker H1). |
